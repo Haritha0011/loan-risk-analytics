@@ -24,7 +24,7 @@ interest income.**
 |---|---|---|---|---|
 | Best: 30% more lending, losses 25% lower | $10.0B | $0.66B | $1.38B | 8.8% |
 | **Base** | **$7.7B** | **$0.68B** | **$0.89B** | **7.4%** |
-| Worst: 20% less lending, losses 50% higher | $6.1B | $0.81B | $0.44B | 4.5% |
+| Worst: 20% less lending, losses 50% higher | $6.1B | $0.81B | $0.44B | 4.6% |
 
 Losses would have to reach 2.3 times the base level before the 2019 loans lost money. "Net profit" is
 before funding, servicing, marketing and tax costs, which are not in the data. A lender paying 5% for
