@@ -1,0 +1,5 @@
+model,auc,auc_low,auc_high,avg_precision,brier,avg_predicted,actual_rate
+Lender's sub-grade,0.6822,0.6797,0.6846,0.2596,,,0.1518
+Logistic regression,0.6833,0.6814,0.6852,0.2655,0.1221,0.1372,0.1518
+Gradient boosting,0.6922,0.6902,0.6944,0.2777,0.1211,0.1366,0.1518
+Gradient boosting + lender's rate,0.7053,0.7034,0.7073,0.2908,0.1207,0.1232,0.1518

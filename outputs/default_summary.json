@@ -1,0 +1,18 @@
+{
+ "train_loans": 287714,
+ "test_loans": 372811,
+ "test_default_rate": 0.15179541376193298,
+ "leaves": 15,
+ "rounds": 400,
+ "validation_auc": 0.6816216185825354,
+ "boosting_minus_grade_ci": [
+  0.007762178178089174,
+  0.012566742424077458
+ ],
+ "boosting_minus_logistic_ci": [
+  0.00807491537189546,
+  0.009733869362531835
+ ],
+ "as_of_2015_logistic_auc_q1_2016": 0.685212190351885,
+ "same_quarter_logistic_auc": 0.6917339156660565
+}
