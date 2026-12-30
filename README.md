@@ -94,6 +94,23 @@ same grades over 60 months earned more per loan and per year, but fewer of those
 
 ![Return by year issued](docs/figures/returns_by_year.png)
 
+## Query tuning on BigQuery
+
+The monthly interest query was run three times each way in the BigQuery sandbox (medians, no cached
+results). Both versions give the same answer for every month.
+
+| | First draft | Tuned | Change |
+|---|---|---|---|
+| Elapsed time | 13.6 s | 2.6 s | 5 times faster |
+| Compute (slot time) | 104.1 s | 10.9 s | 90% less |
+| Data read | 161 MB | 109 MB | 33% less |
+
+- **What changed:** the first draft reparsed text and expanded every loan into a row per month before adding
+  up. The tuned query reads a typed table and sums loans with the same dates, term and rate first, so far
+  fewer rows are expanded.
+- **What it costs:** building the typed table takes 6.8 seconds and 78 seconds of compute, once. Every query
+  after that reuses it.
+
 ## How it works
 
 | Step | Where |
@@ -113,8 +130,8 @@ make all test                                       # about three minutes on fou
 
 ## Limits
 
-- **BigQuery has not been run yet.** The SQL is written for it and tested on DuckDB. Setup steps are in
-  [docs/bigquery_setup.md](docs/bigquery_setup.md).
+- **The SQL runs on BigQuery; the Python models run locally** on the same SQL through DuckDB. Row counts and
+  total interest match between the two. Setup steps are in [docs/bigquery_setup.md](docs/bigquery_setup.md).
 - **Monthly interest is partly estimated.** The file has each loan's total interest, not each payment. The
   total is spread over the loan's life on a standard repayment schedule, so totals are exact and the
   timing is approximate.

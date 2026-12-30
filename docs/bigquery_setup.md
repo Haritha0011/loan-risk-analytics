@@ -6,12 +6,12 @@ The [sandbox](https://docs.cloud.google.com/bigquery/docs/sandbox) needs a Googl
 2. Create a dataset named `loans`, location **US**.
 3. In the dataset, choose **Create table**, source **Upload**, file `data/raw_loans.parquet` (88 MB), format
    **Parquet**, table name `raw_loans`.
-4. Run `sql/01_loans.sql` to `sql/05_rate_volume_mix.sql` in order.
-5. For the tuning example, turn off **Use cached results** in the query settings, then run
-   `sql/tuning_before.sql` and `sql/03_monthly_interest.sql` three times each. Note bytes processed, slot
-   time and elapsed time from **Job information**.
-6. For the dashboard, upload the files in `outputs/` as tables and connect
-   [Data Studio](https://cloud.google.com/looker-studio) (called Looker Studio until April 2026).
+4. Paste `sql/bigquery_run_all.sql` into the editor and run it. It builds the tables and runs the slow and the
+   tuned query three times each.
+5. Run `sql/bigquery_report.sql` for the timings and checks. Expect 2,260,668 loans, 785,915 finished loans
+   and $5,499,992,680 of interest.
+6. Run `sql/dashboard_tables.sql`, then connect the `dash_` tables in
+   [Data Studio](https://datastudio.google.com) (called Looker Studio until April 2026).
 
 Sandbox limits that shaped the SQL:
 
