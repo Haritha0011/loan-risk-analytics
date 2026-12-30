@@ -1,4 +1,4 @@
 {
- "Interest income": "Prophet",
+ "Interest income": "ARIMA",
  "Loan volume": "Last value"
 }

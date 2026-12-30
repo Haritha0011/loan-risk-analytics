@@ -43,8 +43,9 @@ def arima(y):
     """Lowest AICc over a small grid, on the log scale with one difference, with or without drift."""
     best = None
     for p, q, seasonal, trend in product(range(3), range(3), [(0, 0, 0, 0), (1, 0, 0, 12)], ["n", "c"]):
-        fit = SARIMAX(np.log(y), order=(p, 1, q), seasonal_order=seasonal, trend=trend).fit(disp=False)
-        if best is None or fit.aicc < best.aicc:
+        fit = SARIMAX(np.log(y), order=(p, 1, q), seasonal_order=seasonal, trend=trend).fit(
+            disp=False, maxiter=500)
+        if fit.mle_retvals["converged"] and (best is None or fit.aicc < best.aicc):
             best = fit
     f = best.get_forecast(HORIZON)
     band = np.exp(f.conf_int(alpha=1 - LEVEL).to_numpy())
@@ -85,6 +86,7 @@ def load():
     out = {}
     for name, frame in (("Loan volume", volume), ("Interest income", interest)):
         s = frame.set_index(pd.to_datetime(frame.month)).iloc[:, 1].asfreq("MS")
+        s = s.round()  # whole dollars: parallel sums differ in the last digits, enough to move an ARIMA fit
         assert s[START:].notna().all()
         out[name] = s
     return out

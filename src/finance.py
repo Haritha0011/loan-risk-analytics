@@ -21,9 +21,10 @@ SCENARIOS = {
 
 
 def budget_variance():
-    """2018 interest against a budget: the Prophet forecast made with data to December 2017."""
+    """2018 interest against a budget: the chosen model's forecast made with data to December 2017."""
     b = pd.read_csv(OUT / "forecast_backtest.csv", parse_dates=["month", "origin"])
-    b = b[(b.series == "Interest income") & (b.model == "Prophet") & (b.origin == "2017-12-01")]
+    chosen = json.loads((OUT / "forecast_choice.json").read_text())["Interest income"]
+    b = b[(b.series == "Interest income") & (b.model == chosen) & (b.origin == "2017-12-01")]
     v = b[["month", "forecast", "actual"]].rename(columns={"forecast": "budget"})
     v["variance"] = v.actual - v.budget
     v["variance_pct"] = v.variance / v.budget * 100

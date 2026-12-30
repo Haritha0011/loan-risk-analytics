@@ -1,7 +1,7 @@
 {
- "loss_multiple_at_zero_profit": 2.3100779802004077,
- "budget_total": 1295694515.3224428,
- "actual_total": 1326440675.5479746,
+ "loss_multiple_at_zero_profit": 2.3100779802004103,
+ "budget_total": 1358184491.1556418,
+ "actual_total": 1326440676.0,
  "test_net_profit": 285437918.90269995,
  "without_riskiest_tenth": 288904491.02279997,
  "return_all": 0.04665860735157132,

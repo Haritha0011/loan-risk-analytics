@@ -5,7 +5,7 @@ from June 2007 to December 2018 ($34 billion), using SQL in BigQuery syntax and 
 
 ## Memo: how should the 2019 loan book be run?
 
-**Tighten approvals on the riskiest tenth of 36-month loans, and plan 2019 on about $1.45 billion of
+**Tighten approvals on the riskiest tenth of 36-month loans, and plan 2019 on about $1.48 billion of
 interest income.**
 
 - **Returns on 36-month loans have halved.** Finished loans issued in 2013 earned 8.3% a year after
@@ -13,8 +13,8 @@ interest income.**
 - **The riskiest tenth lost money.** The default model's top risk group defaulted 33% of the time and
   lost $3.5 million on $462 million lent. Without it, the yearly return on 2015 and early 2016 loans
   would have been 5.2% instead of 4.7%.
-- **Interest income should keep growing.** The 2019 forecast is $1.45 billion (monthly 80% ranges add
-  up to $1.38 to $1.53 billion), against $1.33 billion in 2018.
+- **Interest income should keep growing.** The 2019 forecast is $1.48 billion (monthly 80% ranges add
+  up to $1.33 to $1.67 billion), against $1.33 billion in 2018.
 - **New lending is the uncertain part.** No model beat simply repeating the last month, so the volume
   plan of $7.7 billion needs a monthly check.
 
@@ -41,15 +41,15 @@ earlier data. The table shows the average monthly error (MAPE); lower is better.
 
 | | Interest income: 2015-16 starts | 2017 starts | Calendar 2018 | New lending: 2015-16 starts | 2017 starts | Calendar 2018 |
 |---|---|---|---|---|---|---|
-| Prophet | 14.5% | **3.3%** | **2.3%** | 53.7% | 21.0% | **7.7%** |
-| ARIMA | 10.9% | 3.7% | 2.5% | 68.1% | 22.5% | 25.1% |
+| Prophet | 14.5% | 3.3% | **2.3%** | 53.7% | 21.0% | **7.7%** |
+| ARIMA | **10.6%** | **2.7%** | 2.4% | 67.9% | 22.5% | 25.1% |
 | Repeat last month | **10.6%** | 4.3% | 4.0% | 32.3% | **9.9%** | 11.6% |
 | Same month last year | 24.4% | 7.1% | 8.1% | **28.5%** | 19.1% | 16.9% |
 
 - Both models carried the fast growth of 2012 to 2015 forward and missed the 2016 slowdown badly.
-- For 2019, interest uses Prophet and lending uses "repeat last month", the lowest errors over the 2017
+- For 2019, interest uses ARIMA and lending uses "repeat last month", the lowest errors over the 2017
   starts. That choice was made after seeing the scores, and the file has no 2019 loans to test it on.
-- The models' 80% ranges are too narrow: they held 65% to 74% of actual months for interest and 38% to 67%
+- The models' 80% ranges are too narrow: they held 65% to 75% of actual months for interest and 38% to 67%
   for lending.
 
 ![Interest income forecast](docs/figures/interest_forecast.png)
@@ -84,8 +84,10 @@ within each grade added $26 million.
 
 ![Rate, volume and mix](docs/figures/rate_volume_mix.png)
 
-**Against budget.** 2018 interest came in at $1,326 million, 2.4% above the $1,296 million forecast made
-with data to December 2017. LendingClub's real budget is not public, so that forecast stands in for it.
+**Against budget.** LendingClub's real budget is not public, so the ARIMA forecast made with data to
+December 2017 stands in for it. 2018 interest came in at $1,326 million, 2.3% below that $1,358 million.
+The gap opened in the spring and then held at 2% to 3%. Against the Prophet forecast ($1,296 million) the
+year was 2.4% *above*, so treat a gap of this size as forecast error rather than a business problem.
 
 **Profit per loan.** Grade C 36-month loans earned $956 each after $1,156 of losses. Grade G lost $5. The
 same grades over 60 months earned more per loan and per year, but fewer of those loans have finished.
