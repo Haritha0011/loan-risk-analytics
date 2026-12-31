@@ -1,7 +1,9 @@
 # Loan Revenue Forecasting & Default Risk Analytics
 
 Forecasts, a default model and profit analysis on **2,260,668 real loans** issued through LendingClub
-from June 2007 to December 2018 ($34 billion), using SQL in BigQuery syntax and Python.
+from June 2007 to December 2018 ($34 billion), built with BigQuery SQL, Python and Data Studio.
+
+**[Open the live dashboard](https://datastudio.google.com/reporting/8b7ab115-b566-492d-9eff-ad00bdf54d91)**
 
 ## Memo: how should the 2019 loan book be run?
 
@@ -33,6 +35,17 @@ its money would lose on the worst case.
 The best-case loss level matches loans issued in 2013 and the worst case is a stress assumption, harsher
 than any year in the data. Volume swings of this size happened in 12-month windows starting in 2015 and
 2016.
+
+## Dashboard
+
+[Loan Risk Dashboard](https://datastudio.google.com/reporting/8b7ab115-b566-492d-9eff-ad00bdf54d91) in Data
+Studio (called Looker Studio until April 2026).
+
+![Dashboard with interest forecast, 2019 profit scenarios, default rate and return by risk group](docs/figures/data_studio_dashboard.png)
+
+The BigQuery sandbox deletes tables after 60 days, so the dashboard is set up on
+[queries that carry their own values](sql/dashboard_queries) instead of reading the project's tables. It is a
+snapshot of the results, not a live feed.
 
 ## Forecasts: Prophet against ARIMA
 
